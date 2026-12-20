@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+:root {
+  --bg-canvas: #E7DECD;
+  --bg-canvas-soft: #F3ECE0;
+  --bg-surface: rgba(250, 246, 240, 0.85);
+  --bg-surface-solid: rgba(250, 246, 240, 0.96);
+  --border-card: #D2C4AE;
+  --border-coral: rgba(110, 30, 27, 0.4);
+  --text-primary: #2A1E17;
+  --text-navy: #142F40;
+  --text-muted: rgba(42, 30, 23, 0.68);
+  --accent-crimson: #58111A;
+  --accent-mulberry: #A6445D;
+  --accent-teal: #62929E;
+  --accent-olive: #393A10;
+  --accent-romance: #6E1E1B;
+  --slider-track: rgba(42, 30, 23, 0.16);
+}
+
+.dark {
+  --bg-canvas: #18110E;
+  --bg-canvas-soft: #142F40;
+  --bg-surface: rgba(36, 26, 22, 0.85);
+  --bg-surface-solid: rgba(36, 26, 22, 0.95);
+  --border-card: rgba(231, 222, 205, 0.14);
+  --border-coral: rgba(166, 68, 93, 0.45);
+  --text-primary: #E7DECD;
+  --text-navy: #E7DECD;
+  --text-muted: #B8AC99;
+  --accent-crimson: #58111A;
+  --accent-mulberry: #A6445D;
+  --accent-teal: #62929E;
+  --accent-olive: #E7DECD;
+  --accent-romance: #E07A86;
+  --slider-track: rgba(231, 222, 205, 0.16);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+.font-num, .tabular-nums {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Elevated Private-Banking Frosted Glass Card */
+.monsoon-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 14px 36px -18px rgba(42, 30, 23, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
+}
+
+.dark .monsoon-card {
+  background: linear-gradient(155deg, rgba(36, 26, 22, 0.88), rgba(24, 17, 14, 0.9));
+  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(231, 222, 205, 0.06);
+}
+
+.no-backdrop-blur .monsoon-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bg-surface-solid);
+}
+
+.monsoon-card-coral {
+  border-color: var(--border-coral);
+}
+
+/* Tactile 3D Private-Banking Buttons */
+.btn-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transform-style: preserve-3d;
+  transform: perspective(600px) translateY(0) rotateX(0deg);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease,
+    opacity 160ms ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Primary Action CTA: Velvet Crimson & Mulberry Rose with Champagne Silk text */
+.btn-3d-saffron {
+  background: linear-gradient(180deg, #741925 0%, #58111A 100%);
+  color: #FAF6F0;
+  border: 1px solid rgba(231, 222, 205, 0.28);
+  box-shadow: 0 4px 0 0 #35090E, 0 10px 22px -6px rgba(88, 17, 26, 0.36);
+}
+
+.dark .btn-3d-saffron {
+  background: linear-gradient(180deg, #B9536D 0%, #A6445D 100%);
+  color: #FAF6F0;
+  border: 1px solid rgba(231, 222, 205, 0.3);
+  box-shadow: 0 4px 0 0 #58111A, 0 10px 24px -6px rgba(166, 68, 93, 0.38);
+}
+
+.btn-3d-saffron:hover:not(:disabled) {
+  transform: perspective(600px) translateY(-2px) rotateX(4deg);
+}
+
+.btn-3d-saffron:active:not(:disabled) {
+  transform: perspective(600px) translateY(3px) rotateX(-2deg);
+  box-shadow: 0 1px 0 0 #35090E;
+}
+
+.dark .btn-3d-saffron:active:not(:disabled) {
+  box-shadow: 0 1px 0 0 #58111A;
+}
+
+/* Secondary Growth / Milestone Button: Slate Teal / Deep Olive */
+.btn-3d-mint {
+  background: linear-gradient(180deg, #6F9FA9 0%, #62929E 100%);
+  color: #FAF6F0;
+  border: 1px solid rgba(250, 246, 240, 0.35);
+  box-shadow: 0 4px 0 0 #3B606A, 0 10px 22px -6px rgba(20, 47, 64, 0.28);
+}
+
+.dark .btn-3d-mint {
+  background: linear-gradient(180deg, #75A5B1 0%, #62929E 100%);
+  color: #18110E;
+  border: 1px solid rgba(231, 222, 205, 0.4);
+  box-shadow: 0 4px 0 0 #365760, 0 10px 24px -6px rgba(98, 146, 158, 0.32);
+}
+
+.btn-3d-mint:hover:not(:disabled) {
+  transform: perspective(600px) translateY(-2px) rotateX(4deg);
+}
+
+.btn-3d-mint:active:not(:disabled) {
+  transform: perspective(600px) translateY(3px) rotateX(-2deg);
+  box-shadow: 0 1px 0 0 #3B606A;
+}
+
+.dark .btn-3d-mint:active:not(:disabled) {
+  box-shadow: 0 1px 0 0 #365760;
+}
+
+/* Neutral Elevated Surface Button */
+.btn-3d-surface {
+  background: linear-gradient(180deg, #FAF6F0 0%, #EFE6D7 100%);
+  color: #2A1E17;
+  border: 1px solid #D2C4AE;
+  box-shadow: 0 4px 0 0 #BFAEA0, 0 8px 18px -8px rgba(42, 30, 23, 0.18);
+}
+
+.dark .btn-3d-surface {
+  background: linear-gradient(180deg, #2D211C 0%, #241A16 100%);
+  color: #E7DECD;
+  border: 1px solid rgba(231, 222, 205, 0.18);
+  box-shadow: 0 4px 0 0 #100B09, 0 8px 20px -8px rgba(0, 0, 0, 0.72);
+}
+
+.btn-3d-surface:hover:not(:disabled) {
+  transform: perspective(600px) translateY(-2px) rotateX(4deg);
+  border-color: #A6445D;
+}
+
+.dark .btn-3d-surface:hover:not(:disabled) {
+  border-color: rgba(231, 222, 205, 0.38);
+}
+
+.btn-3d-surface:active:not(:disabled) {
+  transform: perspective(600px) translateY(3px) rotateX(-2deg);
+  box-shadow: 0 1px 0 0 #BFAEA0;
+}
+
+.dark .btn-3d-surface:active:not(:disabled) {
+  box-shadow: 0 1px 0 0 #100B09;
+}
+
+/* Romance Red / Velvet Crimson Clear Button */
+.btn-3d-coral {
+  background: linear-gradient(180deg, #872622 0%, #6E1E1B 100%);
+  color: #FAF6F0;
+  border: 1px solid rgba(231, 222, 205, 0.25);
+  box-shadow: 0 4px 0 0 #45110F, 0 10px 20px -6px rgba(110, 30, 27, 0.3);
+}
+
+.dark .btn-3d-coral {
+  background: linear-gradient(180deg, #8F2B34 0%, #58111A 100%);
+  color: #E7DECD;
+  border: 1px solid rgba(231, 222, 205, 0.24);
+  box-shadow: 0 4px 0 0 #2E070C, 0 10px 22px -6px rgba(88, 17, 26, 0.45);
+}
+
+.btn-3d-coral:hover:not(:disabled) {
+  transform: perspective(600px) translateY(-2px) rotateX(4deg);
+}
+
+.btn-3d-coral:active:not(:disabled) {
+  transform: perspective(600px) translateY(3px) rotateX(-2deg);
+  box-shadow: 0 1px 0 0 #45110F;
+}
+
+.dark .btn-3d-coral:active:not(:disabled) {
+  box-shadow: 0 1px 0 0 #2E070C;
+}
+
+.btn-3d:focus-visible {
+  outline: 2px solid #A6445D;
+  outline-offset: 3px;
+}
+
+.btn-3d:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 0 rgba(42, 30, 23, 0.22);
+}
+
+/* Privacy Shield blur effect */
+.privacy-amount {
+  transition: filter 180ms ease;
+}
+
+.privacy-shield-active .privacy-amount {
+  filter: blur(8px);
+  user-select: none;
+}
+
+/* Theme-aware range slider */
+input[type="range"].monsoon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--slider-track);
+  outline: none;
+}
+
+input[type="range"].monsoon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #A6445D;
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 0 2px rgba(166, 68, 93, 0.35);
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 300ms ease;
+}
+
+.dark input[type="range"].monsoon-slider::-webkit-slider-thumb {
+  background: #E7DECD;
+  box-shadow: 0 0 0 2px rgba(231, 222, 205, 0.35);
+}
+
+input[type="range"].monsoon-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].monsoon-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(98, 146, 158, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d,
+  .btn-3d:hover:not(:disabled),
+  .btn-3d:active:not(:disabled) {
+    transform: none !important;
+    transition: background-color 120ms ease, opacity 120ms ease !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Paisa Orbit",
+  "description": "Privacy-first Indian bank statement analyser and FIRE calculator in the Midnight Monsoon workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

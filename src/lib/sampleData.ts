@@ -1,0 +1,141 @@
+import { applyColumnMapping } from "./statementParser";
+import { ColumnMapping, ParsedRawTable, Transaction } from "./types";
+
+export function generateSampleStatement(): {
+  rawTable: ParsedRawTable;
+  mapping: ColumnMapping;
+  transactions: Transaction[];
+} {
+  const headers = ["Txn Date", "Narration", "Debit (INR)", "Credit (INR)", "Balance (INR)"];
+  const entries: Array<[string, string, string, string]> = [
+    // July 2026
+    ["01/07/2026", "NEFT CR-PAYROLL TECHCORP INDIA PVT LTD SALARY JUL", "", "1,45,000.00"],
+    ["02/07/2026", "NEFT DR-NOBROKER HOUSE RENT JULY 2026", "32,000.00", ""],
+    ["03/07/2026", "ACH DR-ZERODHA COIN NIFTY 50 INDEX SIP", "25,000.00", ""],
+    ["04/07/2026", "UPI/DR/618422901/GROWW MUTUAL FUND SIP", "15,000.00", ""],
+    ["05/07/2026", "UPI/DR/618530112/BESCOM ELECTRICITY BILL", "2,450.00", ""],
+    ["06/07/2026", "UPI/DR/618621445/ACT FIBERNET BROADBAND", "1,179.00", ""],
+    ["08/07/2026", "UPI/DR/618812390/BLINKIT GROCERIES", "2,180.00", ""],
+    ["10/07/2026", "SI/NETFLIX INDIA STREAMING SUBSCRIPTION", "649.00", ""],
+    ["11/07/2026", "UPI/DR/619102910/SWIGGY FOOD ORDER", "680.00", ""],
+    ["14/07/2026", "UPI/DR/619420112/UBER INDIA TRIP", "540.00", ""],
+    ["15/07/2026", "UPI/DR/619511002/CRED CLUB CREDIT CARD BILL", "18,400.00", ""],
+    ["18/07/2026", "UPI/DR/619833210/DMART READY SUPERMARKET", "4,320.00", ""],
+    ["20/07/2026", "SI/SPOTIFY INDIA PREMIUM", "119.00", ""],
+    ["22/07/2026", "UPI/DR/620219800/ZOMATO DINING", "1,150.00", ""],
+    ["25/07/2026", "IMPS SELF TRANSFER TO SBI SAVINGS", "10,000.00", ""],
+    ["28/07/2026", "UPI/DR/620810200/APOLLO PHARMACY", "890.00", ""],
+    // August 2026
+    ["01/08/2026", "NEFT CR-PAYROLL TECHCORP INDIA PVT LTD SALARY AUG", "", "1,45,000.00"],
+    ["02/08/2026", "NEFT DR-NOBROKER HOUSE RENT AUG 2026", "32,000.00", ""],
+    ["03/08/2026", "ACH DR-ZERODHA COIN NIFTY 50 INDEX SIP", "25,000.00", ""],
+    ["04/08/2026", "UPI/DR/621422901/GROWW MUTUAL FUND SIP", "15,000.00", ""],
+    ["06/08/2026", "UPI/DR/621630112/BESCOM ELECTRICITY BILL", "2,620.00", ""],
+    ["07/08/2026", "UPI/DR/621721445/ACT FIBERNET BROADBAND", "1,179.00", ""],
+    ["09/08/2026", "UPI/DR/621912390/BIGBASKET DAILY", "3,650.00", ""],
+    ["10/08/2026", "SI/NETFLIX INDIA STREAMING SUBSCRIPTION", "649.00", ""],
+    ["12/08/2026", "UPI/DR/622211002/SWIGGY INSTAMART", "1,420.00", ""],
+    ["15/08/2026", "UPI/DR/622511002/CRED CLUB CREDIT CARD BILL", "14,200.00", ""],
+    ["17/08/2026", "UPI/DR/622700192/MYNTRA APPAREL", "3,499.00", ""],
+    ["20/08/2026", "SI/SPOTIFY INDIA PREMIUM", "119.00", ""],
+    ["22/08/2026", "UPI/DR/623210004/SHELL FUEL STATION", "2,800.00", ""],
+    ["26/08/2026", "UPI/DR/623699812/ZOMATO ORDER", "920.00", ""],
+    ["29/08/2026", "POS/CROMA ELECTRONICS EARBUDS", "4,990.00", ""],
+    // September 2026
+    ["01/09/2026", "NEFT CR-PAYROLL TECHCORP INDIA PVT LTD SALARY SEP", "", "1,45,000.00"],
+    ["02/09/2026", "NEFT DR-NOBROKER HOUSE RENT SEP 2026", "32,000.00", ""],
+    ["03/09/2026", "ACH DR-ZERODHA COIN NIFTY 50 INDEX SIP", "25,000.00", ""],
+    ["04/09/2026", "UPI/DR/624422901/GROWW MUTUAL FUND SIP", "15,000.00", ""],
+    ["06/09/2026", "UPI/DR/624630112/BESCOM ELECTRICITY BILL", "2,310.00", ""],
+    ["07/09/2026", "UPI/DR/624721445/ACT FIBERNET BROADBAND", "1,179.00", ""],
+    ["10/09/2026", "SI/NETFLIX INDIA STREAMING SUBSCRIPTION", "649.00", ""],
+    ["12/09/2026", "UPI/DR/625200112/ZEPTO GROCERIES", "2,840.00", ""],
+    ["14/09/2026", "UPI/DR/625411002/AIRTEL POSTPAID BILL", "943.00", ""],
+    ["15/09/2026", "UPI/DR/625511002/CRED CLUB CREDIT CARD BILL", "12,800.00", ""],
+    ["18/09/2026", "UPI/DR/625812099/THIRD WAVE COFFEE", "520.00", ""],
+    ["20/09/2026", "SI/SPOTIFY INDIA PREMIUM", "119.00", ""],
+    ["21/09/2026", "UPI/DR/626144210/INDIGO AIRLINES BLR-GOI", "11,450.00", ""],
+    ["25/09/2026", "UPI/DR/626510099/SWIGGY DINING", "1,380.00", ""],
+    // October 2026
+    ["01/10/2026", "NEFT CR-PAYROLL TECHCORP INDIA PVT LTD SALARY OCT", "", "1,45,000.00"],
+    ["02/10/2026", "NEFT DR-NOBROKER HOUSE RENT OCT 2026", "32,000.00", ""],
+    ["03/10/2026", "ACH DR-ZERODHA COIN NIFTY 50 INDEX SIP", "28,000.00", ""],
+    ["04/10/2026", "UPI/DR/627422901/GROWW MUTUAL FUND SIP", "15,000.00", ""],
+    ["06/10/2026", "UPI/DR/627630112/BESCOM ELECTRICITY BILL", "2,490.00", ""],
+    ["07/10/2026", "UPI/DR/627721445/ACT FIBERNET BROADBAND", "1,179.00", ""],
+    ["10/10/2026", "SI/NETFLIX INDIA STREAMING SUBSCRIPTION", "649.00", ""],
+    ["11/10/2026", "UPI/DR/628111002/DMART READY GROCERIES", "4,120.00", ""],
+    ["14/10/2026", "UPI/DR/628411002/AMAZON INDIA DIWALI SHOPPING", "6,850.00", ""],
+    ["15/10/2026", "UPI/DR/628511002/CRED CLUB CREDIT CARD BILL", "16,500.00", ""],
+    ["18/10/2026", "UPI/DR/628812099/SWIGGY ORDER", "840.00", ""],
+    ["20/10/2026", "SI/SPOTIFY INDIA PREMIUM", "119.00", ""],
+    ["24/10/2026", "UPI/DR/629400112/APPLE STORE INDIA MACBOOK AIR", "64,900.00", ""],
+    ["28/10/2026", "UPI/DR/629812000/UBER AIRPORT RIDE", "1,120.00", ""],
+    // November 2026
+    ["01/11/2026", "NEFT CR-PAYROLL TECHCORP INDIA PVT LTD SALARY NOV", "", "1,45,000.00"],
+    ["02/11/2026", "NEFT DR-NOBROKER HOUSE RENT NOV 2026", "32,000.00", ""],
+    ["03/11/2026", "ACH DR-ZERODHA COIN NIFTY 50 INDEX SIP", "28,000.00", ""],
+    ["04/11/2026", "UPI/DR/630422901/GROWW MUTUAL FUND SIP", "15,000.00", ""],
+    ["06/11/2026", "UPI/DR/630630112/BESCOM ELECTRICITY BILL", "2,180.00", ""],
+    ["07/11/2026", "UPI/DR/630721445/ACT FIBERNET BROADBAND", "1,179.00", ""],
+    ["09/11/2026", "UPI/DR/630912390/BLINKIT GROCERIES", "2,940.00", ""],
+    ["10/11/2026", "SI/NETFLIX INDIA STREAMING SUBSCRIPTION", "649.00", ""],
+    ["13/11/2026", "UPI/DR/631311002/AIRTEL POSTPAID BILL", "943.00", ""],
+    ["15/11/2026", "UPI/DR/631511002/CRED CLUB CREDIT CARD BILL", "11,200.00", ""],
+    ["18/11/2026", "UPI/DR/631812099/ZOMATO GOLD DINING", "1,490.00", ""],
+    ["20/11/2026", "SI/SPOTIFY INDIA PREMIUM", "119.00", ""],
+    ["23/11/2026", "UPI/DR/632300112/TATA 1MG HEALTH CHECKUP", "2,250.00", ""],
+    ["27/11/2026", "UPI/DR/632799012/PVR CINEMAS BOOKMYSHOW", "980.00", ""],
+    // December 2026
+    ["01/12/2026", "NEFT CR-PAYROLL TECHCORP INDIA PVT LTD SALARY DEC", "", "1,45,000.00"],
+    ["02/12/2026", "NEFT DR-NOBROKER HOUSE RENT DEC 2026", "32,000.00", ""],
+    ["03/12/2026", "ACH DR-ZERODHA COIN NIFTY 50 INDEX SIP", "28,000.00", ""],
+    ["04/12/2026", "UPI/DR/633422901/GROWW MUTUAL FUND SIP", "15,000.00", ""],
+    ["06/12/2026", "UPI/DR/633630112/BESCOM ELECTRICITY BILL", "2,290.00", ""],
+    ["07/12/2026", "UPI/DR/633721445/ACT FIBERNET BROADBAND", "1,179.00", ""],
+    ["08/12/2026", "UPI/DR/633800112/BIGBASKET MONTHLY", "3,890.00", ""],
+    ["10/12/2026", "SI/NETFLIX INDIA STREAMING SUBSCRIPTION", "649.00", ""],
+    ["12/12/2026", "UPI/DR/634200112/URBAN CLAP HOME SERVICE", "1,650.00", ""],
+    ["14/12/2026", "UPI/DR/634411002/SWIGGY DINNER", "790.00", ""],
+    ["15/12/2026", "UPI/DR/634511002/CRED CLUB CREDIT CARD BILL", "13,900.00", ""],
+    ["16/12/2026", "UPI/DR/634600912/SHELL FUEL STATION", "2,600.00", ""],
+  ];
+
+  let runningBalance = 425000;
+  const rows: string[][] = [headers];
+
+  for (const [date, desc, debitStr, creditStr] of entries) {
+    const debit = Number(debitStr.replace(/,/g, "")) || 0;
+    const credit = Number(creditStr.replace(/,/g, "")) || 0;
+    runningBalance = runningBalance + credit - debit;
+    rows.push([
+      date,
+      desc,
+      debitStr,
+      creditStr,
+      runningBalance.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+    ]);
+  }
+
+  const mapping: ColumnMapping = {
+    headerRowIndex: 0,
+    dateCol: 0,
+    descriptionCol: 1,
+    debitCol: 2,
+    creditCol: 3,
+    amountCol: -1,
+    typeCol: -1,
+    balanceCol: 4,
+  };
+
+  const rawTable: ParsedRawTable = {
+    fileName: "HDFC_Sample_Statement_Jul_Dec_2026.csv",
+    fileType: "csv",
+    headers,
+    rows,
+    suggestedMapping: mapping,
+  };
+
+  const transactions = applyColumnMapping(rawTable, mapping);
+  return { rawTable, mapping, transactions };
+}
